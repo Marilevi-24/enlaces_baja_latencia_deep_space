@@ -1,0 +1,52 @@
+\section{Estado del Arte y Antecedentes}
+
+\subsection{2.1 Comunicaciones por Radiofrecuencia Tradicionales}
+
+Décadas de misiones interplanetarias han descansado casi exclusivamente en sistemas de radiofrecuencia. Su madurez operativa sigue siendo insustituible en muchos escenarios. Estas tecnologías destacan por su robustez ante condiciones adversas y su capacidad para mantener enlaces con haces relativamente anchos, lo que relaja los requisitos de apuntado.
+
+No obstante, sus limitaciones en tasa de datos se vuelven cada vez más evidentes conforme crecen las demandas de las misiones científicas modernas. En distancias marcianas típicas, las tasas efectivas rara vez superan los pocos cientos de kilobits por segundo. Este techo impone severas restricciones al volumen de datos científicos retornables y complica cualquier intento de control remoto ágil. Aunque mejoras incrementales en modulación y codificación han extendido su vida útil, el salto cualitativo necesario para teleoperación en tiempo real parece difícil de alcanzar solo con RF.
+
+\subsection{2.2 Comunicaciones Ópticas en Espacio Profundo}
+
+Particularmente llamativo es el hecho de que los enlaces ópticos hayan pasado en pocos años de concepto experimental a demostración exitosa en condiciones reales de espacio profundo. La misión DSOC representa hoy el referente más avanzado en esta línea.
+
+\begin{table}[t]
+\centering
+\caption{Rendimiento alcanzado por el sistema DSOC en demostraciones operacionales}
+\label{tab:dsoc_performance}
+\begin{tabular}{lcc}
+\hline
+\textbf{Parámetro} & \textbf{Valor Alcanzado} & \textbf{Notas} \\
+\hline
+Tasa de downlink máxima & 267 Mbps & Distancia récord > 400 millones km \\
+Distancia máxima & 2.7 UA & Psyche spacecraft \\
+Uplink rate & 1.8 kbps & Consistente en rango amplio \\
+Duración demostración & Nov 2023 -- 2025 & Operaciones semanales \\
+\hline
+\end{tabular}
+\end{table}
+
+Resulta revelador observar cómo Biswas y colaboradores documentan tasas de downlink entre 6.25 y 267 Mb/s en distancias de 0.2 a 2.7 UA \cite{Biswas2025_Overview}. Complementando estos hallazgos, los resultados operacionales de los terminales terrestres confirman un rendimiento que se acerca notablemente a los modelos predictivos incluso bajo condiciones atmosféricas variables \cite{Velasco2025_Operational}. 
+
+Aunque estos avances son impresionantes, la latencia de propagación permanece inalterada. El incremento drástico en capacidad de datos no resuelve por sí solo los problemas de control cerrado en entornos con retardos de minutos. Aquí surge la necesidad de enfoques híbridos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Evolución histórica y proyectada de las tasas de datos máximas en comunicaciones de espacio profundo (RF vs. Óptico)}
+\label{fig:evolucion_datarates}
+\end{figure}
+
+\subsection{2.3 Protocolos DTN y Redes Tolerantes a Retardos}
+
+Uno de los desafíos persistentes que surge al analizar redes espaciales radica en su naturaleza inherentemente intermitente y de alto retardo. Los protocolos DTN, basados en el paradigma store-and-forward y el Bundle Protocol, fueron diseñados precisamente para estos entornos hostiles.
+
+Elewaily et al. ofrecen una revisión actualizada que detalla tanto la arquitectura de relay networks integrados como los principales algoritmos de enrutamiento propuestos para deep space \cite{Elewaily2024_DTN}. Sus hallazgos subrayan que, si bien DTN garantiza la entrega eventual de datos, tiende a priorizar fiabilidad sobre latencia mínima. En muchos casos estudiados, los mecanismos de custodia y reenvío introducen overhead adicional que puede resultar contraproducente para aplicaciones interactivas.
+
+No obstante, cabe matizar que DTN no pretende eliminar la latencia, sino gestionarla de forma inteligente. Su verdadero valor emerge cuando se combina con otras tecnologías de alta capacidad y mecanismos predictivos.
+
+\subsection{2.4 Telerobótica y Teleoperación con Latencia}
+
+Lejos de ser un asunto resuelto, la teleoperación en espacio profundo revela brechas significativas entre lo deseable y lo factible. Estudios con vehículos lunares bajo retardos simulados de varios segundos muestran degradación notable en precisión y tiempo de tarea, incluso con operadores experimentados. Cuando los retardos se extienden a minutos, como en el caso de Marte, el paradigma pasa inevitablemente de control directo a supervisión de alto nivel o autonomía completa.
+
+Esta transición genera una desconexión conceptual importante: las misiones futuras aspiran a una presencia humana extendida a través de robots, pero los enlaces actuales limitan esa presencia a algo más cercano a la correspondencia postal interestelar. Identificar dónde y cómo mitigar efectivamente estos retardos —mediante predicción, edge computing o arquitecturas híbridas— constituye precisamente la brecha que el presente trabajo busca abordar en las secciones siguientes.

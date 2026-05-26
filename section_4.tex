@@ -1,0 +1,41 @@
+\section{Propuesta de Arquitectura Híbrida de Baja Latencia}
+
+\subsection{4.1 Componentes Ópticos y Transceptores}
+
+Aunque los sistemas RF siguen dominando las operaciones rutinarias, cualquier avance significativo hacia control remoto en tiempo real pasa necesariamente por explotar la capacidad de los enlaces ópticos. La propuesta sitúa en el corazón de la arquitectura un transceptor láser inspirado en las lecciones de la demostración DSOC.
+
+Biswas y su equipo han mostrado que transceptores con amplificadores de potencia óptica y sistemas de apuntado y rastreo de alta precisión pueden sostener tasas de cientos de megabits por segundo incluso a distancias interplanetarias \cite{Biswas2025_DSOC}. En nuestra arquitectura, estos componentes se integran como capa física principal de alta capacidad, reservando el enlace RF únicamente para backup y señalización crítica de bajo volumen. 
+
+El diseño contempla antenas ópticas de 22 cm a bordo y terminales terrestres de metro-clase, con mecanismos de adquisición y seguimiento mejorados para reducir el tiempo de establecimiento de enlace. Esta elección no está exenta de riesgos: la estrechez del haz exige un control de actitud extremadamente fino. Sin embargo, los beneficios en throughput justifican la complejidad añadida cuando se combina con las capas superiores.
+
+\subsection{4.2 Integración DTN con Mecanismos Predictivos}
+
+Uno de los desafíos persistentes que surge al combinar enlaces de muy alta capacidad con entornos disruptivos radica en cómo gestionar los periodos de intermitencia sin sacrificar reactividad. Aquí entra en juego una integración inteligente del Bundle Protocol.
+
+Elewaily et al. detallan arquitecturas de relay networks que demuestran la madurez de DTN para entornos deep space \cite{Elewaily2024_DTN}. En la propuesta, DTN no opera de forma aislada sino enriquecido con mecanismos predictivos. Los nodos intermedios (orbitadores o estaciones de relevo) mantienen buffers prioritarios basados en predicción de visibilidad y calidad de enlace. Paquetes de control crítico reciben rutas preferenciales y replicación controlada, mientras que datos científicos de gran volumen aprovechan las ventanas de alta tasa óptica.
+
+Esta hibridación permite que el sistema se comporte de forma reactiva cuando el enlace está disponible y proactiva cuando se anticipan disrupciones. El overhead típico de DTN se mitiga parcialmente mediante compresión de cabeceras y políticas de enrutamiento dinámico basadas en modelos orbitales.
+
+\subsection{4.3 Gemelos Digitales en Edge para Compensación}
+
+Lejos de ser un asunto resuelto, la latencia residual sigue representando el mayor obstáculo para la sensación de presencia remota. La capa final de la arquitectura ataca precisamente este problema mediante gemelos digitales ejecutados en edge computing (nodos orbitales o en superficie lunar).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Diagrama general de la arquitectura híbrida propuesta que integra enlaces ópticos, protocolo DTN mejorado y gemelos digitales en edge computing}
+\label{fig:arquitectura_hibrida}
+\end{figure}
+
+La idea central consiste en ejecutar un modelo dinámico del vehículo o manipulador robótico cerca del destino. El operador en Tierra interactúa con este gemelo en baja latencia local, mientras el sistema envía comandos delta y actualizaciones de estado a través del enlace profundo. Mtowe y colaboradores han demostrado recientemente la viabilidad de sistemas de gemelos digitales en edge para control multi-robot con baja latencia percibida \cite{Mtowe2025_EdgeDT}.
+
+El algoritmo de predicción de estado sigue el siguiente esquema:
+
+\begin{equation}
+\hat{x}(t + \Delta t) = f(x(t), u(t), m) + \mathcal{N}(\theta)
+\label{eq:prediccion_estado}
+\end{equation}
+
+donde $f(\cdot)$ es el modelo físico, $u(t)$ el comando del operador, $m$ el modelo del entorno y $\mathcal{N}(\theta)$ una red neuronal que corrige discrepancias observadas. Las actualizaciones de sincronización se envían solo cuando la divergencia supera un umbral adaptativo.
+
+Esta aproximación no elimina la latencia física, pero transforma radicalmente su impacto percibido. Queda por validar hasta qué punto la brecha entre gemelo y realidad física puede mantenerse acotada en entornos marcianos reales con incertidumbre elevada. Las siguientes secciones presentan la evaluación de esta arquitectura mediante simulación.

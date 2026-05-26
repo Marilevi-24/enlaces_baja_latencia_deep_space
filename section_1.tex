@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{1.1 Antecedentes y Motivación}
+
+Aunque los sistemas de comunicación espacial han evolucionado notablemente desde las primeras misiones Apolo, persiste un cuello de botella fundamental que limita drásticamente las capacidades operativas. Las distancias interestelares imponen retardos inherentes a la velocidad finita de la luz. Un comando enviado desde Tierra hacia Marte puede tardar entre 4 y 24 minutos en llegar, según la alineación planetaria, y la confirmación de recepción regresa con igual demora. Esta latencia round-trip convierte operaciones que en entornos terrestres serían triviales en auténticos desafíos de ingeniería.
+
+Resulta particularmente llamativo cómo la exploración robótica actual todavía depende en gran medida de secuencias preprogramadas o supervisión a muy bajo ritmo. La ambición de pasar de mera observación a control remoto en tiempo real —esencial para misiones tripuladas futuras y operaciones telerobóticas complejas— exige repensar radicalmente los enlaces de comunicación. No se trata solo de aumentar el ancho de banda. Se requiere minimizar el impacto efectivo de la latencia sobre la estabilidad del control y la experiencia del operador humano.
+
+\subsection{1.2 Desafíos Técnicos Principales}
+
+Uno de los desafíos persistentes que surge al analizar comunicaciones en espacio profundo radica en el balance entre potencia, distancia y velocidad. Las soluciones por radiofrecuencia (RF) tradicionales han ofrecido robustez probada, pero sus limitaciones en tasa de datos resultan cada vez más restrictivas. 
+
+\begin{table}[t]
+\centering
+\caption{Comparación de tecnologías de comunicación RF versus óptica en espacio profundo}
+\label{tab:rf_vs_optico}
+\begin{tabular}{lcc}
+\hline
+\textbf{Parámetro} & \textbf{RF (actual)} & \textbf{Óptico (DSOC)} \\
+\hline
+Tasa de datos típica & 10--100 kbps & Hasta 267 Mbps \\
+Potencia requerida & Moderada-alta & Baja (para enlace) \\
+Sensibilidad a atmósfera & Media & Alta \\
+Ancho de haz & Amplio & Muy estrecho \\
+Latencia inherente & Igual (limitada por c) & Igual (limitada por c) \\
+\hline
+\end{tabular}
+\end{table}
+
+La demostración DSOC ha marcado un punto de inflexión al lograr tasas de transmisión de hasta 267 Mbps a distancias interplanetarias significativas \cite{Biswas2025_DSOC}. Estos resultados demuestran el potencial transformador de los enlaces láser. No obstante, cabe matizar que, si bien el throughput mejora drásticamente, la latencia de propagación sigue dictada por la física fundamental. Esta limitación inherente sigue representando el principal obstáculo para aplicaciones que demandan respuesta casi inmediata, como el control preciso de vehículos lunares o manipuladores robóticos marcianos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Diagrama de latencias típicas de propagación (ida y vuelta) entre Tierra-Luna y Tierra-Marte en distintas configuraciones orbitales}
+\label{fig:latencias_typical}
+\end{figure}
+
+\subsection{1.3 Objetivos e Hipótesis}
+
+Lejos de ser un asunto resuelto, la literatura reciente sugiere que la combinación inteligente de tecnologías puede mitigar sustancialmente los efectos de la latencia \cite{Karmous2024_Survey}. Este trabajo propone precisamente esa dirección.
+
+El objetivo central consiste en desarrollar y analizar un marco de enlaces híbridos de baja latencia efectiva para comunicaciones en espacio profundo, orientado específicamente a habilitar control remoto en tiempo real de sistemas telerobóticos. Se busca integrar comunicaciones ópticas de alta capacidad con protocolos tolerantes a retardos (DTN), técnicas predictivas basadas en gemelos digitales y procesamiento en edge computing.
+
+La hipótesis principal sostiene que una arquitectura híbrida óptico-DTN con compensación predictiva en el borde puede reducir la latencia percibida por el operador en más de un 40\% en escenarios lunares y marcianos, manteniendo tasas de datos operativas superiores a las soluciones RF convencionales. Este artículo delimita su alcance al análisis teórico, modelado matemático y validación mediante simulación de alto nivel. Quedan fuera, por ahora, implementaciones en hardware de vuelo y pruebas en órbita real.
+
+Los siguientes apartados examinan el estado del arte, proponen el modelo analítico de retardos y detallan la arquitectura sugerida, sentando las bases para una nueva generación de operaciones espaciales más ágiles y autónomas.

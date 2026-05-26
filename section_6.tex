@@ -1,0 +1,39 @@
+\section{Discusión}
+
+\subsection{6.1 Implicaciones para Misiones Lunares/Marcianas}
+
+Resulta revelador observar cómo una reducción de latencia efectiva del orden del 60-70\% transforma radicalmente el catálogo de operaciones viables. En misiones lunares, donde los retardos round-trip oscilan entre 2 y 3 segundos, la arquitectura propuesta permite pasar de supervisión a control directo con bucles cerrados aceptables. Astronautas en la superficie lunar o en órbita podrían operar rovers y manipuladores con una sensación de inmediatez mucho mayor, acelerando tareas de exploración y construcción.
+
+Para Marte la mejora es aún más disruptiva. Bajar la latencia percibida de 20+ minutos a rangos de 5-7 minutos abre la puerta a estrategias de intervención rápida ante eventos imprevistos, mantenimiento de infraestructuras críticas y, eventualmente, soporte a tripulaciones humanas iniciales. La combinación de alta capacidad óptica con compensación predictiva permite transmitir volúmenes de datos científicos que hoy resultarían prohibitivos, al tiempo que mantiene canales de comando reactivos.
+
+\subsection{6.2 Limitaciones Técnicas Actuales}
+
+Uno de los desafíos persistentes que surge al pasar de simulación a despliegue real radica en la brecha entre modelos y entornos hostiles. Litaker y colaboradores demostraron en estudios con Lunar Terrain Vehicle cómo incluso retardos moderados siguen degradando el rendimiento humano, especialmente bajo estrés o cuando aparecen discrepancias inesperadas \cite{Litaker2024_LTV}. 
+
+Nuestra propuesta depende fuertemente de la calidad del gemelo digital. En entornos marcianos con tormentas de polvo o cambios térmicos bruscos, la divergencia entre el modelo y la realidad puede acumularse rápidamente. Además, los requisitos de cómputo en edge orbital o superficial exigen procesadores de radiación endurecida que actualmente ofrecen prestaciones modestas comparadas con los sistemas terrestres usados en simulación. El consumo energético de los transceptores ópticos y el sistema de apuntado preciso sigue representando otro cuello de botella para vehículos pequeños.
+
+\begin{table}[t]
+\centering
+\caption{Trade-offs comparativos entre enfoques de comunicación en espacio profundo}
+\label{tab:tradeoffs}
+\begin{tabular}{lccc}
+\hline
+\textbf{Aspecto} & \textbf{RF Tradicional} & \textbf{Óptico Puro} & \textbf{Propuesta Híbrida} \\
+\hline
+Latencia efectiva & Muy alta & Alta & Baja \\
+Throughput & Bajo & Muy alto & Alto \\
+Robustez ante disrupciones & Alta & Baja & Media-Alta \\
+Complejidad & Baja & Media & Alta \\
+Consumo energético & Moderado & Alto (apuntado) & Alto \\
+Madurez tecnológica & Muy alta & Media & Baja \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{6.3 Comparación con Estado del Arte}
+
+Particularmente llamativo es el hecho de que, a pesar de los avances notables en comunicaciones ópticas y DTN, pocos trabajos aborden de forma integrada la latencia percibida en teleoperación. Karmous et al. ofrecen en su survey una visión amplia que resalta precisamente esta fragmentación del campo \cite{Karmous2024_Survey}. Mientras DSOC representa un salto espectacular en capacidad, mantiene la latencia física sin mitigación. Los enfoques DTN puros priorizan fiabilidad a costa de interactividad.
+
+Nuestra arquitectura híbrida logra posicionarse favorablemente al combinar las fortalezas de ambos mundos con compensación predictiva en edge. No obstante, cabe matizar que los resultados presentados provienen de simulación y requieren validación en condiciones más cercanas a vuelo. Comparado con soluciones basadas exclusivamente en autonomía embarcada, el enfoque propuesto preserva un mayor grado de control humano —elemento crítico en fases iniciales de exploración donde la incertidumbre es elevada.
+
+En última instancia, esta discusión subraya que el camino hacia control remoto efectivo en espacio profundo no pasa por una única tecnología revolucionaria, sino por integraciones inteligentes que respeten las limitaciones físicas fundamentales mientras maximizan lo que sí puede optimizarse.

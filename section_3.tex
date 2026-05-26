@@ -1,0 +1,39 @@
+\section{Modelo de Latencia y Análisis de Retardos}
+
+\subsection{3.1 Modelo de Propagación y Procesamiento}
+
+Resulta revelador observar cómo, incluso en las arquitecturas más avanzadas, la física fundamental sigue imponiendo límites implacables. La latencia en espacio profundo no es un parámetro uniforme, sino la suma de componentes bien diferenciados cuya importancia relativa cambia drásticamente con la distancia.
+
+Karmous et al. proporcionan un marco analítico sólido que distingue claramente entre retardos inevitables y aquellos susceptibles de optimización \cite{Karmous2024_Survey}. Siguiendo esta línea, el presente trabajo adopta el siguiente modelo compuesto:
+
+\begin{equation}
+t_{total} = t_{prop} + t_{proc} + t_{queue} + t_{tx/rx}
+\label{eq:latencia_total}
+\end{equation}
+
+donde $t_{prop}$ representa el retardo de propagación (limitado por la velocidad de la luz), $t_{proc}$ agrupa los tiempos de codificación/decodificación y procesamiento a bordo, $t_{queue}$ captura las esperas en buffers bajo condiciones de enlace intermitente, y $t_{tx/rx}$ incluye tiempos de transmisión y adquisición de señal.
+
+Aunque $t_{prop}$ domina a grandes distancias —alcanzando decenas de minutos hacia Marte—, los términos restantes adquieren relevancia crítica en escenarios lunares o en operaciones con ráfagas de datos. En muchos casos estudiados, una reducción aparentemente modesta en $t_{proc}$ y $t_{queue}$ genera mejoras perceptibles en la experiencia de control remoto.
+
+\subsection{3.2 Análisis de Disrupciones y Asimetrías}
+
+Uno de los desafíos persistentes que surge al analizar enlaces reales radica en su comportamiento asimétrico y propenso a interrupciones. Las comunicaciones ópticas, por su haz extremadamente estrecho, son particularmente sensibles a errores de apuntado, vibraciones térmicas y eventos de oscurecimiento (atmósfera terrestre, conjunciones solares o polvo marciano).
+
+Lejos de ser eventos marginales, estas disrupciones fuerzan a los sistemas a operar en regímenes de store-and-forward que multiplican el retardo efectivo. Además, las asimetrías uplink/downlink resultan especialmente problemáticas para teleoperación: mientras el downlink puede aprovechar altas tasas ópticas, el uplink de comandos suele permanecer limitado, creando bucles de control desbalanceados. Este desequilibrio tiende a degradar la estabilidad del sistema más allá de lo que sugieren los cálculos simplificados de latencia promedio.
+
+\subsection{3.3 Impacto en Estabilidad de Control}
+
+Particularmente llamativo es el hecho de que retardos incluso moderados transformen drásticamente la dinámica de los sistemas controlados. En teleoperación, el operador humano cierra el lazo de control a través de un canal con retardo variable, lo que introduce inestabilidad y obliga a reducir ganancias o adoptar estrategias conservadoras.
+
+Litaker y colaboradores evaluaron empíricamente el desempeño de operadores controlando un Lunar Terrain Vehicle bajo diferentes niveles de latencia simulada \cite{Litaker2024_LTV}. Sus resultados muestran degradaciones significativas en precisión de maniobra y tiempo de completitud de tareas a partir de los 2-3 segundos de retardo round-trip, con caídas más pronunciadas conforme se acercan a retardos marcianos. 
+
+Aunque técnicas predictivas y compensación de retardo pueden mitigar estos efectos, no los eliminan. La estabilidad del control tiende a deteriorarse no solo por el retardo medio, sino por su variabilidad. Este fenómeno subraya la necesidad de arquitecturas que minimicen tanto el valor absoluto como la fluctuación de $t_{total}$ definido en la Ecuación~\eqref{eq:latencia_total}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Curvas de latencia total de propagación (ida y vuelta) en función de la distancia Tierra-vehículo para enlaces Luna y Marte en distintas configuraciones orbitales}
+\label{fig:latencia_vs_distancia}
+\end{figure}
+
+En conjunto, este análisis revela que cualquier propuesta de baja latencia efectiva debe atacar simultáneamente los componentes físicos inevitables y los componentes ingenieriles optimizables. Las secciones siguientes presentan precisamente una arquitectura que busca ese equilibrio.

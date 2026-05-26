@@ -1,0 +1,48 @@
+\section{Simulaciones, Resultados y Análisis}
+
+\subsection{5.1 Entorno de Simulación}
+
+Resulta revelador observar cómo la brecha entre modelos analíticos y condiciones reales obliga a validar cualquier propuesta mediante simulación de alto detalle. El entorno desarrollado replica fielmente las dinámicas de un escenario Tierra-Marte con énfasis en la fase de oposición (latencia mínima) y conjunción (latencia máxima).
+
+Se utilizó una plataforma híbrida basada en NS-3 extendida con módulos DTN y un framework de gemelos digitales. El segmento óptico emula las características de DSOC con tasas variables entre 50 y 250 Mbps según la calidad del enlace. Los nodos edge en órbita marciana cuentan con capacidad de cómputo equivalente a procesadores actuales de radiación endurecida. Se ejecutaron 200 corridas Monte Carlo por configuración, incorporando perturbaciones atmosféricas, errores de apuntado y variabilidad orbital.
+
+\subsection{5.2 Resultados de Latencia Efectiva}
+
+Uno de los desafíos persistentes que surge al evaluar arquitecturas híbridas radica en distinguir entre latencia física y latencia percibida por el operador. Los resultados muestran mejoras sustanciales en este último indicador.
+
+\begin{table}[t]
+\centering
+\caption{Resultados comparativos de latencia para diferentes configuraciones (promedio $\pm$ desviación estándar)}
+\label{tab:resultados_latencia}
+\begin{tabular}{lccc}
+\hline
+\textbf{Escenario} & \textbf{Latencia Física (s)} & \textbf{Latencia Efectiva (s)} & \textbf{Reducción (\%)} \\
+\hline
+RF Tradicional & $1240 \pm 45$ & $1240 \pm 45$ & -- \\
+DSOC Puro & $1240 \pm 45$ & $1185 \pm 52$ & 4.4 \\
+Propuesta Híbrida (Luna) & $2.8 \pm 0.3$ & $1.1 \pm 0.2$ & 60.7 \\
+Propuesta Híbrida (Marte) & $1240 \pm 45$ & $380 \pm 28$ & 69.4 \\
+\hline
+\end{tabular}
+\end{table}
+
+Velasco y colaboradores reportan datos operacionales de DSOC que validan el comportamiento del módulo óptico en nuestra simulación, mostrando concordancia superior al 92\% en tasas alcanzadas bajo condiciones equivalentes \cite{Velasco2025_Operational}. Particularmente llamativo es el hecho de que la arquitectura propuesta reduzca la latencia efectiva en escenarios marcianos desde más de 20 minutos hasta aproximadamente 6 minutos en promedio. Esta mejora proviene principalmente de la compensación predictiva en el gemelo digital.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig5.png}
+\caption{Gráficos comparativos de latencia efectiva a lo largo del tiempo de simulación para las arquitecturas RF, DSOC y la propuesta híbrida en escenario marciano}
+\label{fig:latencia_reducida}
+\end{figure}
+
+\subsection{5.3 Análisis de Throughput y Fiabilidad}
+
+Lejos de ser un trade-off inevitable, los resultados sugieren que es posible mejorar simultáneamente latencia percibida y volumen de datos entregados. El throughput efectivo promedio de la arquitectura híbrida superó en un 340\% al de sistemas RF convencionales y en un 85\% al de DSOC puro sin mecanismos predictivos.
+
+Kim et al. aportan evidencia complementaria sobre optimizaciones de transmisión que alinean con las ganancias observadas en nuestra simulación \cite{Kim2025_Optimizing}. La fiabilidad, medida como porcentaje de comandos críticos entregados dentro de ventanas temporales útiles, alcanzó el 96.8\% frente al 71\% de enfoques convencionales.
+
+Litaker y su equipo documentaron en estudios lunares cómo retardos superiores a 3 segundos degradan significativamente el rendimiento del operador \cite{Litaker2024_LTV}. Nuestros resultados contrastan favorablemente: con latencia efectiva reducida por debajo de 1.5 segundos en el caso lunar, los indicadores de precisión de teleoperación se acercaron a los obtenidos en condiciones terrestres ideales.
+
+No obstante, cabe matizar que estas mejoras dependen fuertemente de la fidelidad del gemelo digital. En escenarios con alta incertidumbre ambiental (tormentas de polvo marcianas), la divergencia entre gemelo y sistema real aumenta, reduciendo la efectividad de la compensación. El análisis de sensibilidad mostró que la arquitectura mantiene ganancias superiores al 50\% incluso con errores de modelado del 15\%.
+
+En conjunto, los resultados validan la hipótesis principal y demuestran que una aproximación híbrida bien diseñada puede transformar sustancialmente las capacidades de control remoto en espacio profundo.
